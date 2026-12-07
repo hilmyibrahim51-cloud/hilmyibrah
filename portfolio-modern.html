@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Hilmy Ibrahim | Portofolio</title>
+<meta name="description" content="Portofolio pribadi: profil, kemampuan, pengalaman, pendidikan, dan hasil karya.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080d; --glass:rgba(255,255,255,.055); --glass-b:rgba(255,255,255,.1);
+  --text:#eef0f6; --muted:#9aa0b4;
+  --g1:#7c5cff; --g2:#22d3ee; --g3:#ff6bd6;
+  --grad:linear-gradient(120deg,var(--g1),var(--g2));
+}
+[data-theme="light"]{
+  --bg:#f4f5fb; --glass:rgba(255,255,255,.75); --glass-b:rgba(20,20,60,.09);
+  --text:#14152a; --muted:#585d78;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;transition:background .3s}
+h1,h2,h3,.display{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+
+/* Aurora background */
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;animation:float 18s ease-in-out infinite}
+.b1{width:480px;height:480px;background:var(--g1);top:-120px;left:-100px}
+.b2{width:420px;height:420px;background:var(--g2);top:30%;right:-120px;animation-delay:-6s}
+.b3{width:380px;height:380px;background:var(--g3);bottom:-120px;left:30%;animation-delay:-12s;opacity:.3}
+[data-theme="light"] .blob{opacity:.28}
+@keyframes float{50%{transform:translate(50px,-40px) scale(1.12)}}
+.grain{position:fixed;inset:0;z-index:-1;opacity:.05;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:3px 3px}
+#glow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(124,92,255,.18),transparent 65%);transform:translate(-50%,-50%);left:50%;top:30%}
+
+/* Floating nav */
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);max-width:calc(100% - 20px);overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{padding:8px 15px;border-radius:999px;font-size:.88rem;font-weight:500;color:var(--muted);white-space:nowrap;transition:.2s}
+.nav a:hover{color:var(--text)}
+.nav a.on{background:var(--grad);color:#fff}
+.nav button{border:0;background:transparent;color:var(--text);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1rem;flex:none}
+
+section{padding:96px 0 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--g2);margin-bottom:10px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--grad)}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.1;margin-bottom:34px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:110px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:50px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-b);font-size:.84rem;color:var(--muted);margin-bottom:22px}
+.dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
+@keyframes pulse{to{box-shadow:0 0 0 10px rgba(52,211,153,0)}}
+.hero h1{font-size:clamp(2.6rem,7vw,5.2rem);line-height:1.02;font-weight:700}
+.role{font-size:clamp(1.1rem,2.4vw,1.5rem);margin:16px 0;color:var(--muted);min-height:2em}
+.role b{color:var(--text)}
+.lead{color:var(--muted);max-width:540px;margin-bottom:30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:14px 26px;border-radius:14px;font-weight:600;font-size:.95rem;border:1px solid var(--glass-b);transition:.25s;display:inline-flex;gap:8px;align-items:center;cursor:pointer;font-family:inherit;color:var(--text);background:var(--glass)}
+.btn.p{background:var(--grad);border:0;color:#fff;box-shadow:0 10px 30px -8px rgba(124,92,255,.6)}
+.btn:hover{transform:translateY(-3px)}
+.stats{display:flex;gap:34px;margin-top:42px;flex-wrap:wrap}
+.stats div b{display:block;font-family:'Space Grotesk';font-size:2rem}
+.stats div span{color:var(--muted);font-size:.85rem}
+.avatar-wrap{position:relative;max-width:340px;margin-inline:auto}
+.avatar{aspect-ratio:4/5;border-radius:32px;background:var(--grad);display:grid;place-items:center;font-family:'Space Grotesk';font-size:6rem;font-weight:700;color:#fff;overflow:hidden;border:1px solid var(--glass-b);box-shadow:0 30px 80px -20px rgba(124,92,255,.6)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.chip{position:absolute;padding:10px 16px;border-radius:14px;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:.82rem;font-weight:600;animation:bob 5s ease-in-out infinite}
+.chip.c1{top:10%;left:-14%}.chip.c2{bottom:14%;right:-12%;animation-delay:-2.5s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}.avatar-wrap{order:-1;max-width:230px}.chip.c1{left:-6%}.chip.c2{right:-6%}}
+
+/* Glass + bento */
+.glass{background:var(--glass);border:1px solid var(--glass-b);border-radius:24px;padding:28px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:.3s}
+.glass:hover{border-color:rgba(124,92,255,.5);transform:translateY(-4px)}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.bento .a{grid-column:span 4}.bento .b{grid-column:span 2}.bento .c{grid-column:span 2}.bento .d{grid-column:span 4}
+@media(max-width:820px){.bento>*{grid-column:1/-1!important}}
+.glass h3{font-size:1.15rem;margin-bottom:10px}
+.glass p{color:var(--muted)}
+.kv{list-style:none}
+.kv li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--glass-b);font-size:.92rem}
+.kv li:last-child{border:0}.kv span{color:var(--muted)}
+
+/* Skills */
+.marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);margin-bottom:28px}
+.track{display:flex;gap:12px;width:max-content;animation:slide 28s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.pill{padding:11px 22px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-b);font-weight:600;font-size:.92rem;white-space:nowrap}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sk{margin-top:16px}
+.sk-h{display:flex;justify-content:space-between;font-size:.9rem;font-weight:500;margin-bottom:7px}
+.bar{height:7px;background:var(--glass-b);border-radius:7px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:7px;transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+
+/* Timeline */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.tl{position:relative;padding-left:26px;display:grid;gap:16px}
+.tl::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--g1),var(--g2),transparent)}
+.tl .glass{position:relative;padding:22px}
+.tl .glass::before{content:"";position:absolute;left:-26px;top:28px;width:12px;height:12px;border-radius:50%;background:var(--g2);box-shadow:0 0 0 5px rgba(34,211,238,.18)}
+.date{font-size:.78rem;font-weight:600;color:var(--g2);letter-spacing:.06em}
+.tl h3{margin:3px 0 0;font-size:1.05rem}
+.org{color:var(--muted);font-size:.9rem;margin-bottom:8px}
+.tl ul{padding-left:18px;color:var(--muted);font-size:.9rem}
+
+/* Projects */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.f{padding:8px 18px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-b);color:var(--muted);cursor:pointer;font:500 .88rem Inter;transition:.2s}
+.f.on{background:var(--grad);color:#fff;border-color:transparent}
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.proj{padding:0;overflow:hidden}
+.cover{height:170px;display:grid;place-items:center;font-size:3rem;background:linear-gradient(135deg,rgba(124,92,255,.5),rgba(34,211,238,.4))}
+.proj:nth-child(2n) .cover{background:linear-gradient(135deg,rgba(255,107,214,.45),rgba(124,92,255,.4))}
+.proj:nth-child(3n) .cover{background:linear-gradient(135deg,rgba(34,211,238,.45),rgba(52,211,153,.35))}
+.proj .body{padding:22px}
+.proj h3{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.tag{font-size:.74rem;padding:4px 11px;border-radius:999px;background:var(--glass-b);color:var(--muted);font-weight:600}
+.links{display:flex;gap:16px;font-size:.88rem;font-weight:600}
+.links a{color:var(--g2)}
+
+/* Contact */
+.cta{text-align:center;padding:64px 28px;border-radius:32px;background:linear-gradient(135deg,rgba(124,92,255,.25),rgba(34,211,238,.18));border:1px solid var(--glass-b)}
+.cta h2{margin-bottom:14px}
+.cta p{color:var(--muted);max-width:520px;margin:0 auto 28px}
+.socials{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.socials a{padding:10px 20px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-b);font-size:.88rem;font-weight:500;transition:.2s}
+.socials a:hover{background:var(--grad);color:#fff;border-color:transparent}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:40px 16px}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="aurora"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="grain"></div><div id="glow"></div>
+
+<nav class="nav" id="nav">
+  <a href="#home" class="on">Beranda</a><a href="#tentang">Tentang</a><a href="#keahlian">Keahlian</a><a href="#pengalaman">Perjalanan</a><a href="#karya">Karya</a><a href="#kontak">Kontak</a>
+  <button id="theme" aria-label="Ganti tema">☀️</button>
+</nav>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="status"><span class="dot"></span> Terbuka untuk peluang & kolaborasi</div>
+      <h1>Hai, saya <span class="grad">Muhammad Hilmy Ibrahim.</span></h1>
+      <div class="role">Saya seorang <b id="typed"></b></div>
+      <p class="lead">Mahasiswa [Program Studi] UIN Sultan Maulana Hasanuddin Banten yang suka membangun hal bermanfaat dan berkomunikasi secara profesional.</p>
+      <div class="btns">
+        <a href="#karya" class="btn p">Lihat Karya →</a>
+        <a href="#kontak" class="btn">Hubungi Saya</a> 
+      </div>
+      <div class="stats">
+        <div><b data-n="3">0</b><span>Tahun belajar</span></div>
+        <div><b data-n="10">0</b><span>Proyek selesai</span></div>
+        <div><b data-n="5">0</b><span>Sertifikat</span></div>
+      </div>
+    </div>
+    <div class="avatar-wrap">
+      <div class="avatar"><!-- Ganti: <img src="foto.jpg" alt="Foto profil"> -->NA</div>
+      <div class="chip c1">💡 Kreatif</div>
+      <div class="chip c2">🚀 Cepat belajar</div>
+    </div>
+  </div>
+</section>
+
+<section id="tentang">
+  <div class="wrap rv">
+    <div class="eyebrow">Tentang</div>
+    <h2>Sedikit <span class="grad">tentang saya</span></h2>
+    <div class="bento">
+      <div class="glass a">
+        <h3>Profil</h3>
+        <p>Saya mahasiswa semester [..] program studi [Program Studi] dengan ketertarikan pada [bidang minat, mis. pengembangan web, desain, data, pendidikan]. Terbiasa bekerja dalam tim, aktif berorganisasi, dan terus mengembangkan kemampuan teknis serta komunikasi profesional.</p>
+      </div>
+      <div class="glass b">
+        <h3>Data Diri</h3>
+        <ul class="kv">
+          <li><span>NIM</span>000000000</li>
+          <li><span>Kelas</span>[Kelas]</li>
+          <li><span>Domisili</span>[Kota]</li>
+        </ul>
+      </div>
+      <div class="glass c">
+        <h3>🎯 Fokus</h3>
+        <p>[Contoh: membangun web yang rapi, cepat, dan mudah dipakai.]</p>
+      </div>
+      <div class="glass d">
+        <h3>✨ Nilai yang saya pegang</h3>
+        <p>Jujur dalam bekerja, terbuka pada masukan, disiplin pada tenggat, dan selalu belajar hal baru.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="keahlian">
+  <div class="wrap rv">
+    <div class="eyebrow">Keahlian</div>
+    <h2>Kemampuan & <span class="grad">tools</span></h2>
+    <div class="marquee"><div class="track" id="track"></div></div>
+    <div class="skills">
+      <div class="glass">
+        <h3>Teknis</h3>
+        <div class="sk"><div class="sk-h"><span>HTML & CSS</span><span>85%</span></div><div class="bar"><i data-w="85"></i></div></div>
+        <div class="sk"><div class="sk-h"><span>JavaScript</span><span>70%</span></div><div class="bar"><i data-w="70"></i></div></div>
+        <div class="sk"><div class="sk-h"><span>Microsoft Office</span><span>90%</span></div><div class="bar"><i data-w="90"></i></div></div>
+        <div class="sk"><div class="sk-h"><span>Desain (Canva/Figma)</span><span>75%</span></div><div class="bar"><i data-w="75"></i></div></div>
+      </div>
+      <div class="glass">
+        <h3>Non-Teknis</h3>
+        <div class="sk"><div class="sk-h"><span>Komunikasi Profesional</span><span>85%</span></div><div class="bar"><i data-w="85"></i></div></div>
+        <div class="sk"><div class="sk-h"><span>Kerja Tim</span><span>90%</span></div><div class="bar"><i data-w="90"></i></div></div>
+        <div class="sk"><div class="sk-h"><span>Public Speaking</span><span>75%</span></div><div class="bar"><i data-w="75"></i></div></div>
+        <div class="sk"><div class="sk-h"><span>Manajemen Waktu</span><span>80%</span></div><div class="bar"><i data-w="80"></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pengalaman">
+  <div class="wrap rv">
+    <div class="eyebrow">Perjalanan</div>
+    <h2>Pengalaman & <span class="grad">pendidikan</span></h2>
+    <div class="two">
+      <div>
+        <h3 style="margin-bottom:16px">💼 Pengalaman</h3>
+        <div class="tl">
+          <div class="glass"><div class="date">2025 – SEKARANG</div><h3>Anggota Divisi [Nama Divisi]</h3><div class="org">[Nama Organisasi / Komunitas]</div><ul><li>Mengelola kegiatan dan dokumentasi organisasi.</li><li>Berkoordinasi dengan tim dalam program kerja.</li></ul></div>
+          <div class="glass"><div class="date">2024</div><h3>Magang / Relawan [Posisi]</h3><div class="org">[Nama Instansi]</div><ul><li>Membantu administrasi dan pembuatan konten.</li><li>Belajar alur kerja profesional secara langsung.</li></ul></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin-bottom:16px">🎓 Pendidikan</h3>
+        <div class="tl">
+          <div class="glass"><div class="date">2023 – SEKARANG</div><h3>S1 [Program Studi]</h3><div class="org">UIN Sultan Maulana Hasanuddin Banten</div><ul><li>IPK: [x.xx]</li><li>Mata kuliah: Portofolio & Komunikasi Profesional, dll.</li></ul></div>
+          <div class="glass"><div class="date">2020 – 2023</div><h3>SMA / MA [Nama Sekolah]</h3><div class="org">[Kota]</div><ul><li>Jurusan [IPA/IPS/Bahasa/Lainnya]</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="karya">
+  <div class="wrap rv">
+    <div class="eyebrow">Karya</div>
+    <h2>Proyek <span class="grad">pilihan</span></h2>
+    <div class="filters" id="filters">
+      <button class="f on" data-f="all">Semua</button><button class="f" data-f="web">Web</button><button class="f" data-f="desain">Desain</button><button class="f" data-f="tulisan">Tulisan</button>
+    </div>
+    <div class="projects" id="projects">
+      <article class="glass proj" data-c="web"><div class="cover">💻</div><div class="body"><h3>Website Portofolio Pribadi</h3><p>Website responsif yang menampilkan profil, kemampuan, dan karya.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div><div class="links"><a href="#">Demo ↗</a><a href="#">Kode ↗</a></div></div></article>
+      <article class="glass proj" data-c="desain"><div class="cover">🎨</div><div class="body"><h3>Poster Kegiatan Kampus</h3><p>Desain poster untuk acara organisasi mahasiswa.</p><div class="tags"><span class="tag">Canva</span><span class="tag">Desain Grafis</span></div><div class="links"><a href="#">Lihat ↗</a></div></div></article>
+      <article class="glass proj" data-c="tulisan"><div class="cover">📝</div><div class="body"><h3>Artikel / Makalah</h3><p>Karya tulis tentang [topik pilihan Anda].</p><div class="tags"><span class="tag">Menulis</span><span class="tag">Riset</span></div><div class="links"><a href="#">Baca ↗</a></div></div></article>
+      <article class="glass proj" data-c="web"><div class="cover">🛒</div><div class="body"><h3>Landing Page Produk</h3><p>Halaman promosi sederhana dengan tampilan modern.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div><div class="links"><a href="#">Demo ↗</a></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="kontak">
+  <div class="wrap rv">
+    <div class="cta">
+      <div class="eyebrow">Kontak</div>
+      <h2>Mari <span class="grad">berkolaborasi</span></h2>
+      <p>Punya ide, pertanyaan, atau peluang? Kirim pesan, saya senang berdiskusi.</p>
+      <a class="btn p" href="mailto:emailanda@gmail.com?subject=Halo%20dari%20website%20portofolio">✉️ emailanda@gmail.com</a>
+      <div class="socials">
+        <a href="https://wa.me/6281234567890" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="#" target="_blank" rel="noopener">GitHub</a>
+        <a href="#" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="yr"></span> Nama Lengkap Anda · Dibuat dengan HTML, CSS & JavaScript</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// Tema
+const root = document.documentElement, tb = document.getElementById('theme');
+function setTheme(t){ if(t==='light') root.setAttribute('data-theme','light'); else root.removeAttribute('data-theme'); tb.textContent = t==='light' ? '🌙' : '☀️'; try{localStorage.setItem('t',t)}catch(e){} }
+let st=null; try{st=localStorage.getItem('t')}catch(e){}
+setTheme(st || 'dark');
+tb.onclick = () => setTheme(root.hasAttribute('data-theme') ? 'dark' : 'light');
+
+// Marquee skills
+const tools = ['HTML5','CSS3','JavaScript','Git & GitHub','Responsive Design','Figma','Canva','Microsoft Office','Komunikasi','Public Speaking','Problem Solving','Kerja Tim'];
+document.getElementById('track').innerHTML = [...tools,...tools].map(t=>`<span class="pill">${t}</span>`).join('');
+
+// Mengetik
+const words = ['Mahasiswa [Program Studi]','Web Enthusiast','Komunikator Profesional'];
+const el = document.getElementById('typed'); let wi=0,ci=0,del=false;
+(function tick(){
+  const w=words[wi]; el.textContent=w.slice(0,ci)+'|';
+  if(!del&&ci===w.length){del=true;return setTimeout(tick,1500)}
+  if(del&&ci===0){del=false;wi=(wi+1)%words.length}
+  ci+=del?-1:1; setTimeout(tick,del?35:80);
+})();
+
+// Reveal, bar, counter
+function count(e){const n=+e.dataset.n;let c=0;const s=Math.max(1,Math.ceil(n/30));const i=setInterval(()=>{c=Math.min(n,c+s);e.textContent=c+'+';if(c>=n)clearInterval(i)},40)}
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); e.target.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%'); io.unobserve(e.target) }}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+document.querySelectorAll('[data-n]').forEach(count);
+
+// Filter
+document.querySelectorAll('.f').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.f').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+  document.querySelectorAll('.proj').forEach(p=>p.style.display=(b.dataset.f==='all'||p.dataset.c===b.dataset.f)?'':'none');
+});
+
+// Nav aktif
+const links=[...document.querySelectorAll('#nav a')], secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+addEventListener('scroll',()=>{const y=scrollY+200;secs.forEach((s,i)=>links[i].classList.toggle('on',s.offsetTop<=y&&s.offsetTop+s.offsetHeight>y))},{passive:true});
+
+// Cahaya mengikuti kursor
+const g=document.getElementById('glow');
+addEventListener('pointermove',e=>{g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'},{passive:true});
+</script>
+</body>
+</html>
